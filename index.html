@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine?</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        body {
+            font-family: 'Arial Rounded MT Bold', 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ff6b9d 0%, #ff8e6b 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            padding: 15px;
+            touch-action: manipulation;
+        }
+        
+        .container {
+            max-width: 95%;
+            width: 100%;
+            text-align: center;
+            padding: 25px 20px;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+            position: relative;
+            overflow: hidden;
+            border: 8px solid #ff4d7e;
+        }
+        
+        h1 {
+            color: #ff3366;
+            font-size: clamp(2.2rem, 5vw, 3.8rem);
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 0px rgba(255, 182, 193, 0.5);
+            line-height: 1.2;
+        }
+        
+        .subtitle {
+            color: #666;
+            font-size: clamp(1.1rem, 3vw, 1.6rem);
+            margin-bottom: 25px;
+            padding: 0 10px;
+        }
+        
+        .heart {
+            font-size: clamp(4rem, 10vw, 7rem);
+            color: #ff3366;
+            margin: 20px 0;
+            animation: heartbeat 1.5s infinite;
+            display: inline-block;
+        }
+        
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            5% { transform: scale(1.1); }
+            10% { transform: scale(1); }
+            15% { transform: scale(1.15); }
+            20% { transform: scale(1); }
+            100% { transform: scale(1); }
+        }
+        
+        .question-container {
+            margin: 30px 0;
+        }
+        
+        .buttons-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-top: 30px;
+            position: relative;
+            min-height: 180px;
+            width: 100%;
+            overflow: visible;
+            padding: 10px;
+        }
+        
+        .btn {
+            padding: clamp(18px, 4vw, 25px) clamp(30px, 6vw, 50px);
+            font-size: clamp(1.5rem, 4vw, 2.2rem);
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: absolute;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: manipulation;
+            min-width: 140px;
+            white-space: nowrap;
+            z-index: 10;
+        }
+        
+        .yes-btn {
+            background: linear-gradient(145deg, #2ecc71, #27ae60);
+            color: white;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 20;
+            border: 5px solid #219653;
+        }
+        
+        .yes-btn:active {
+            background: linear-gradient(145deg, #27ae60, #219653);
+            transform: translate(-50%, -50%) scale(0.98);
+        }
+        
+        .no-btn {
+            background: linear-gradient(145deg, #e74c3c, #c0392b);
+            color: white;
+            z-index: 15;
+            border: 5px solid #c0392b;
+            transform-origin: center;
+        }
+        
+        .no-btn:active {
+            background: linear-gradient(145deg, #c0392b, #a93226);
+        }
+        
+        .message {
+            display: none;
+            margin-top: 30px;
+            padding: 25px 20px;
+            background: linear-gradient(145deg, #f8f9fa, #e9ecef);
+            border-radius: 20px;
+            border: 5px dashed #ff3366;
+            animation: fadeIn 0.8s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .message h2 {
+            color: #2ecc71;
+            font-size: clamp(1.8rem, 5vw, 2.8rem);
+            margin-bottom: 15px;
+        }
+        
+        .message p {
+            font-size: clamp(1.2rem, 3vw, 1.6rem);
+            color: #555;
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+        
+        .hearts-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+        
+        .floating-heart {
+            position: absolute;
+            font-size: clamp(1.5rem, 3vw, 2.5rem);
+            color: rgba(255, 51, 102, 0.6);
+            animation: float 8s infinite linear;
+            opacity: 0;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .instructions {
+            margin-top: 25px;
+            color: #777;
+            font-style: italic;
+            font-size: clamp(0.9rem, 2.5vw, 1.2rem);
+            padding: 0 10px;
+        }
+        
+        .mobile-tap-hint {
+            display: none;
+            margin-top: 15px;
+            color: #ff3366;
+            font-size: 1rem;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 0.7; }
+            50% { opacity: 1; }
+            100% { opacity: 0.7; }
+        }
+        
+        .counter {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(255, 51, 102, 0.9);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            z-index: 5;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Mobile-specific adjustments */
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px 15px;
+                border-width: 6px;
+            }
+            
+            .buttons-container {
+                min-height: 200px;
+            }
+            
+            .btn {
+                min-width: 120px;
+                padding: 16px 30px;
+            }
+            
+            .mobile-tap-hint {
+                display: block;
+            }
+            
+            .counter {
+                top: 10px;
+                right: 10px;
+                font-size: 0.9rem;
+                padding: 6px 12px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .buttons-container {
+                min-height: 220px;
+            }
+            
+            .btn {
+                padding: 14px 25px;
+                font-size: 1.4rem;
+                min-width: 110px;
+            }
+        }
+        
+        /* Landscape mode adjustments */
+        @media (max-height: 600px) and (orientation: landscape) {
+            body {
+                padding: 10px;
+            }
+            
+            .container {
+                max-width: 90%;
+                padding: 15px;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+                margin-bottom: 10px;
+            }
+            
+            .heart {
+                margin: 10px 0;
+                font-size: 3.5rem;
+            }
+            
+            .buttons-container {
+                min-height: 140px;
+                margin-top: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="counter">
+            <span id="attemptCount">0</span> attempts
+        </div>
+        
+        <h1>Will You Be My Valentine?</h1>
+        <p class="subtitle">This is a very important question, so choose carefully!</p>
+        
+        <div class="heart">❤️</div>
+        
+        <div class="question-container">
+            <p class="subtitle">Will You Be My Valentine...</p>
+        </div>
+        
+        <div class="buttons-container" id="buttonsContainer">
+            <!-- The Yes button will remain in the center -->
+            <button class="btn yes-btn" id="yesBtn">YES! 💖</button>
+            
+            <!-- No buttons will be dynamically generated and moved around -->
+        </div>
+        
+        <p class="mobile-tap-hint">Try tapping the "NO" buttons... if you can!</p>
+        
+        <div class="message" id="message">
+            <h2>Yay! You made my day! 🥳</h2>
+            <p>Partyy to banti haii!! Tumhari taraf se😋❤️</p>
+            <div class="heart" style="font-size: 4rem; margin-top: 15px;">💕</div>
+        </div>
+        
+        <p class="instructions">Hint: The "NO" buttons are a bit shy... they keep running away!</p>
+        
+        <div class="hearts-container" id="heartsContainer"></div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const yesBtn = document.getElementById('yesBtn');
+            const buttonsContainer = document.getElementById('buttonsContainer');
+            const message = document.getElementById('message');
+            const heartsContainer = document.getElementById('heartsContainer');
+            const attemptCount = document.getElementById('attemptCount');
+            const mobileHint = document.querySelector('.mobile-tap-hint');
+            
+            // Mobile detection
+            const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+            
+            // Create multiple "No" buttons that will move away when touched
+            const noButtonCount = isMobile ? 4 : 5;
+            let noButtons = [];
+            let attempts = 0;
+            
+            // Create floating hearts for background
+            function createFloatingHearts() {
+                const heartCount = isMobile ? 15 : 25;
+                for (let i = 0; i < heartCount; i++) {
+                    const heart = document.createElement('div');
+                    heart.classList.add('floating-heart');
+                    heart.innerHTML = '❤';
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.animationDuration = (Math.random() * 6 + 4) + 's';
+                    heart.style.animationDelay = Math.random() * 3 + 's';
+                    heartsContainer.appendChild(heart);
+                }
+            }
+            
+            // Create initial "No" buttons
+            function createNoButtons() {
+                for (let i = 0; i < noButtonCount; i++) {
+                    const noBtn = document.createElement('button');
+                    noBtn.classList.add('btn', 'no-btn');
+                    noBtn.textContent = 'NO';
+                    noBtn.id = 'noBtn' + i;
+                    noBtn.setAttribute('aria-label', 'No button');
+                    
+                    // Position the "No" buttons randomly
+                    positionButtonRandomly(noBtn, i);
+                    
+                    // Add events to make the button move away
+                    // For mobile, we use touch events
+                    if (isMobile) {
+                        noBtn.addEventListener('touchstart', function(e) {
+                            e.preventDefault();
+                            moveButtonAwayMobile(e);
+                            increaseAttemptCount();
+                        }, { passive: false });
+                        
+                        // Also on touchmove for better mobile experience
+                        noBtn.addEventListener('touchmove', function(e) {
+                            e.preventDefault();
+                        }, { passive: false });
+                    } 
+                    // For desktop, we use mouse events
+                    else {
+                        noBtn.addEventListener('mouseover', function(e) {
+                            moveButtonAwayDesktop(e);
+                            increaseAttemptCount();
+                        });
+                        
+                        noBtn.addEventListener('click', function(e) {
+                            e.preventDefault();
+                            moveButtonAwayDesktop(e);
+                            increaseAttemptCount();
+                        });
+                    }
+                    
+                    buttonsContainer.appendChild(noBtn);
+                    noButtons.push(noBtn);
+                }
+            }
+            
+            // Increase attempt counter
+            function increaseAttemptCount() {
+                attempts++;
+                attemptCount.textContent = attempts;
+                
+                // Change hint text after several attempts
+                if (attempts === 3) {
+                    mobileHint.textContent = "They're really fast, aren't they?";
+                } else if (attempts === 7) {
+                    mobileHint.textContent = "Maybe try the YES button instead?";
+                } else if (attempts === 12) {
+                    mobileHint.textContent = "The YES button is waiting for you!";
+                }
+            }
+            
+            // Position a button randomly within the container
+            function positionButtonRandomly(button, index) {
+                const containerWidth = buttonsContainer.clientWidth;
+                const containerHeight = buttonsContainer.clientHeight;
+                const buttonWidth = 140;
+                const buttonHeight = 60;
+                
+                // Get Yes button position
+                const yesBtnRect = yesBtn.getBoundingClientRect();
+                const containerRect = buttonsContainer.getBoundingClientRect();
+                
+                const yesBtnLeft = yesBtnRect.left - containerRect.left;
+                const yesBtnTop = yesBtnRect.top - containerRect.top;
+                const yesBtnWidth = yesBtnRect.width;
+                const yesBtnHeight = yesBtnRect.height;
+                
+                // Safe margin around Yes button
+                const safeMargin = 50;
+                
+                let left, top;
+                let attempts = 0;
+                const maxAttempts = 50;
+                
+                // Try to find a position that doesn't overlap with the Yes button
+                do {
+                    left = Math.random() * (containerWidth - buttonWidth);
+                    top = Math.random() * (containerHeight - buttonHeight);
+                    attempts++;
+                    
+                    // Check if this position overlaps with the Yes button safe zone
+                    const overlaps = (
+                        left < yesBtnLeft + yesBtnWidth + safeMargin &&
+                        left + buttonWidth > yesBtnLeft - safeMargin &&
+                        top < yesBtnTop + yesBtnHeight + safeMargin &&
+                        top + buttonHeight > yesBtnTop - safeMargin
+                    );
+                    
+                    // Also check if it overlaps with other No buttons
+                    let overlapsOther = false;
+                    for (let i = 0; i < noButtons.length; i++) {
+                        if (noButtons[i] !== button && noButtons[i].style.left && noButtons[i].style.top) {
+                            const otherLeft = parseFloat(noButtons[i].style.left);
+                            const otherTop = parseFloat(noButtons[i].style.top);
+                            
+                            if (Math.abs(left - otherLeft) < buttonWidth && Math.abs(top - otherTop) < buttonHeight) {
+                                overlapsOther = true;
+                                break;
+                            }
+                        }
+                    }
+                    
+                    // If it doesn't overlap and we have space, or we've tried too many times
+                    if ((!overlaps && !overlapsOther) || attempts >= maxAttempts) {
+                        break;
+                    }
+                } while (true);
+                
+                button.style.left = left + 'px';
+                button.style.top = top + 'px';
+            }
+            
+            // Move button away on mobile (touch)
+            function moveButtonAwayMobile(event) {
+                const button = event.currentTarget;
+                moveButtonToNewPosition(button);
+                
+                // On mobile, also move another random button
+                if (noButtons.length > 1) {
+                    const randomIndex = Math.floor(Math.random() * noButtons.length);
+                    if (noButtons[randomIndex] !== button) {
+                        moveButtonToNewPosition(noButtons[randomIndex]);
+                    }
+                }
+                
+                // Add visual feedback for mobile
+                button.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    button.style.transform = '';
+                }, 200);
+            }
+            
+            // Move button away on desktop (hover)
+            function moveButtonAwayDesktop(event) {
+                const button = event.currentTarget || event.target;
+                moveButtonToNewPosition(button);
+                
+                // Also move another random "No" button
+                if (noButtons.length > 1) {
+                    const randomIndex = Math.floor(Math.random() * noButtons.length);
+                    if (noButtons[randomIndex] !== button) {
+                        moveButtonToNewPosition(noButtons[randomIndex]);
+                    }
+                }
+            }
+            
+            // Move button to a new random position
+            function moveButtonToNewPosition(button) {
+                const containerWidth = buttonsContainer.clientWidth;
+                const containerHeight = buttonsContainer.clientHeight;
+                const buttonWidth = 140;
+                const buttonHeight = 60;
+                
+                // Get Yes button position
+                const yesBtnRect = yesBtn.getBoundingClientRect();
+                const containerRect = buttonsContainer.getBoundingClientRect();
+                
+                const yesBtnLeft = yesBtnRect.left - containerRect.left;
+                const yesBtnTop = yesBtnRect.top - containerRect.top;
+                const yesBtnWidth = yesBtnRect.width;
+                const yesBtnHeight = yesBtnRect.height;
+                
+                // Larger safe margin to ensure button moves far away
+                const safeMargin = 80;
+                
+                let newLeft, newTop;
+                let attempts = 0;
+                const maxAttempts = 30;
+                
+                do {
+                    newLeft = Math.random() * (containerWidth - buttonWidth);
+                    newTop = Math.random() * (containerHeight - buttonHeight);
+                    attempts++;
+                    
+                    // Check if new position is far enough from Yes button
+                    const tooCloseToYes = (
+                        newLeft < yesBtnLeft + yesBtnWidth + safeMargin &&
+                        newLeft + buttonWidth > yesBtnLeft - safeMargin &&
+                        newTop < yesBtnTop + yesBtnHeight + safeMargin &&
+                        newTop + buttonHeight > yesBtnTop - safeMargin
+                    );
+                    
+                    // If it's far enough from Yes button or we've tried many times
+                    if (!tooCloseToYes || attempts >= maxAttempts) {
+                        break;
+                    }
+                } while (true);
+                
+                // Add animation for the move
+                button.style.transition = 'all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+                button.style.left = newLeft + 'px';
+                button.style.top = newTop + 'px';
+                
+                // Remove transition after animation completes
+                setTimeout(() => {
+                    button.style.transition = '';
+                }, 400);
+            }
+            
+            // Handle "Yes" button click
+            yesBtn.addEventListener('click', function() {
+                // Hide all buttons
+                yesBtn.style.display = 'none';
+                noButtons.forEach(btn => {
+                    btn.style.display = 'none';
+                });
+                
+                // Hide the mobile hint
+                mobileHint.style.display = 'none';
+                
+                // Show the success message
+                message.style.display = 'block';
+                
+                // Create a celebration effect with more hearts
+                createCelebrationHearts();
+                
+                // Play a celebration sound (if allowed)
+                playCelebrationSound();
+            });
+            
+            // Create celebration hearts when "Yes" is clicked
+            function createCelebrationHearts() {
+                const heartCount = isMobile ? 30 : 60;
+                for (let i = 0; i < heartCount; i++) {
+                    setTimeout(() => {
+                        const heart = document.createElement('div');
+                        heart.classList.add('floating-heart');
+                        heart.innerHTML = '❤';
+                        heart.style.left = Math.random() * 100 + '%';
+                        heart.style.animationDuration = (Math.random() * 2 + 1.5) + 's';
+                        heart.style.fontSize = (Math.random() * 3 + 2) + 'rem';
+                        heart.style.color = i % 3 === 0 ? '#ff3366' : (i % 3 === 1 ? '#ff6699' : '#ff9999');
+                        heartsContainer.appendChild(heart);
+                        
+                        // Remove heart after animation completes
+                        setTimeout(() => {
+                            if (heart.parentNode) {
+                                heart.remove();
+                            }
+                        }, 2000);
+                    }, i * 50);
+                }
+            }
+            
+            // Simple celebration sound using Web Audio API
+            function playCelebrationSound() {
+                try {
+                    // Only play on user interaction and if not on iOS (which has restrictions)
+                    if (!/iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+                        const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                        
+                        // Play a happy little tune
+                        playNote(audioContext, 523.25, 0); // C5
+                        playNote(audioContext, 659.25, 0.2); // E5
+                        playNote(audioContext, 783.99, 0.4); // G5
+                        playNote(audioContext, 1046.50, 0.6); // C6
+                    }
+                } catch (e) {
+                    // Sound not supported or blocked - that's okay
+                }
+            }
+            
+            function playNote(audioContext, frequency, startTime) {
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                oscillator.frequency.value = frequency;
+                oscillator.type = 'sine';
+                
+                gainNode.gain.setValueAtTime(0, audioContext.currentTime);
+                gainNode.gain.linearRampToValueAtTime(0.1, audioContext.currentTime + startTime + 0.01);
+                gainNode.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + startTime + 0.5);
+                
+                oscillator.start(audioContext.currentTime + startTime);
+                oscillator.stop(audioContext.currentTime + startTime + 0.5);
+            }
+            
+            // Initialize the page
+            createNoButtons();
+            createFloatingHearts();
+            
+            // Make sure "No" buttons reposition when window is resized
+            let resizeTimeout;
+            window.addEventListener('resize', function() {
+                clearTimeout(resizeTimeout);
+                resizeTimeout = setTimeout(function() {
+                    noButtons.forEach((btn, index) => {
+                        positionButtonRandomly(btn, index);
+                    });
+                }, 250);
+            });
+            
+            // Prevent context menu on buttons for better mobile experience
+            document.addEventListener('contextmenu', function(e) {
+                if (e.target.classList.contains('btn')) {
+                    e.preventDefault();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
